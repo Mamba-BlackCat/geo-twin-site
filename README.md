@@ -1,5 +1,9 @@
 # 官网前端（静态版）
 
+线上测试版：https://mamba-blackcat.github.io/geo-twin-site/ ｜ 仓库：`Mamba-BlackCat/geo-twin-site`
+
+发布包在 `../website-pages/`，从本目录同步，排除 `qa/`、`tools/`；改完站点后重跑同步并提交推送。
+
 ## 启动
 
 ```bash
