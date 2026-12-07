@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑坡监测预警｜把山体位移提前 45 分钟说清楚</title>
+<meta name="description" content="GNSS 位移、裂缝、雨量与土壤含水率多源合一，在边坡孪生体里推演失稳概率，按红橙黄蓝分级直达责任人。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="滑坡监测预警｜把山体位移提前 45 分钟说清楚">
+<meta property="og:description" content="GNSS 位移、裂缝、雨量与土壤含水率多源合一，在边坡孪生体里推演失稳概率，按红橙黄蓝分级直达责任人。">
+<link rel="preload" as="image" href="../assets/img/slope-station.jpg">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "滑坡监测预警",
+  "description": "GNSS 位移、裂缝、雨量与土壤含水率多源合一，在边坡孪生体里推演失稳概率，按红橙黄蓝分级直达责任人。",
+  "brand": {
+    "@type": "Brand",
+    "name": "智感科技"
+  },
+  "category": "灾害监测预警"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "坡体没有 4G 信号，还能装吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。采集端用 LoRa 自组网汇聚到网关，网关走北斗短报文回传，单包可压到 200 字节以内，10 分钟一包。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "误报怎么控制？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三道：设备级剔除温度与施工扰动；模型级用位移速率与雨量联合判据，不只看单点阈值；流程级要求红色预警前完成一次人工或视觉复核。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "从签约到上线要多久？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "单点 7–10 天；一个 20–30 点的隐患坡体，通常 3–4 周完成安装、建模与阈值整定。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能接进我们已有的应急平台吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "提供 HTTP/Webhook 与 MQTT 接口，预警等级、点位、影响范围按你们的字段映射，不改你们既有流程。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "设备被偷或被破坏怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "抱箍加防盗螺丝固定，倾倒与位移触发离线告警；重要点位可加装相机取证。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" aria-label="智感科技 GEO · TWIN 首页">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="29" height="29" rx="4" stroke="#16B8C8" stroke-opacity=".7"/>
+        <path d="M5 20c4-7 8-9 12-6.5S24 19 25 15" stroke="#0B7A85" stroke-width="1.2"/>
+        <path d="M5 24c4-6 8-8 12-5.5S24 23 25 19" stroke="#16B8C8" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M5 16c4-6 8-8 12-5.5S24 15 25 11" stroke="#16B8C8" stroke-opacity=".45" stroke-width="1"/>
+      </svg>
+      <b>智感科技</b><span>GEO · TWIN</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#products" class="is-active" aria-current="page">产品</a>
+      <a href="../platform.html">平台</a>
+      <a href="../solutions.html">解决方案</a>
+      <a href="../cases.html">案例</a>
+      <a href="../resources.html">资源</a>
+      <a href="../about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">
+        <span>预约演示</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#04121A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="../index.html#products">产品</a>
+  <a href="../platform.html">平台</a>
+  <a href="../solutions.html">解决方案</a>
+  <a href="../cases.html">案例</a>
+  <a href="../resources.html">资源</a>
+  <a href="../about.html">关于</a>
+  <a class="btn btn-primary" href="../index.html#contact">
+    <span>预约演示</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- 01 页头 -->
+  <section class="p-hero" aria-label="滑坡监测预警">
+    <div class="container p-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><i>/</i>
+          <a href="../index.html#products">产品</a><i>/</i>
+          <span aria-current="page">滑坡监测预警</span>
+        </nav>
+        <h1>把山体位移，<br>提前 45 分钟说清楚</h1>
+        <p class="sub">GNSS 位移、裂缝、雨量与土壤含水率多源合一，在孪生体里推演失稳概率，按红橙黄蓝分级直达责任人。</p>
+        <div class="p-metrics-row">
+        <div class="p-metric">
+          <span class="val"><b data-count="45">45</b><i>分钟</i></span>
+          <span>平均预警提前量</span>
+        </div>
+        <div class="p-metric">
+          <span class="val"><b data-count="2.8" data-decimals="1">2.8</b><i>%</i></span>
+          <span>误报率</span>
+        </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="../index.html#contact">
+            <span>预约演示</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="../resources.html">
+            <span>下载选型手册</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v7M4.5 7 8 10.5 11.5 7M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <figure class="p-hero-media">
+        <img src="../assets/img/slope-station.jpg" alt="雨夜山体边坡上的太阳能监测站与 GNSS 天线" width="1600" height="1100" fetchpriority="high">
+        <figcaption>边坡监测站 · GNSS / 裂缝 / 雨量</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 痛点 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>问题</div>
+        <h2>三类现场，传统手段接不住</h2>
+        <p class="lead">滑坡的窗口很短。靠人盯、靠单点、靠固定阈值，都会在关键时刻失效。</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="idx">01</span>
+          <h3>夜间与暴雨，人上不去</h3>
+          <p>群测群防依赖人工巡查，而强降雨时段恰恰是最不能上山的窗口。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">02</span>
+          <h3>单点位移，看不出趋势</h3>
+          <p>一个 GNSS 点位报警，无法判断是局部沉降、施工扰动，还是整体失稳的前兆。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">03</span>
+          <h3>阈值拍脑袋，误报拖垮信任</h3>
+          <p>固定阈值不随雨季、坡体结构与周边施工调整，报几次空，基层就不信了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 系统组成 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>组成</div>
+        <h2>四层组成，从坡体到责任人</h2>
+        <p class="lead">感知、传输、平台、应用各司其职；任一层降级，预警仍然可用。</p>
+      </div>
+      <div class="sys-grid">
+        <div class="sys">
+          <span class="no">01</span>
+          <h3>感知层</h3>
+          <ul><li>GNSS 位移站</li><li>裂缝计</li><li>雨量计</li><li>土壤含水率</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">02</span>
+          <h3>传输层</h3>
+          <ul><li>4G 公网</li><li>北斗短报文</li><li>LoRa 自组网</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">03</span>
+          <h3>平台层</h3>
+          <ul><li>边坡数字孪生</li><li>位移场反演</li><li>失稳概率推演</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">04</span>
+          <h3>应用层</h3>
+          <ul><li>红橙黄蓝分级</li><li>转移建议</li><li>工单复核</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 工作流程 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>流程</div>
+        <h2>六步，把一个坡体变成可推演的孪生体</h2>
+        <p class="lead">从踏勘到复核，每一步都有交付物，不靠“装完再看”。</p>
+      </div>
+      <div class="flow" data-reveal>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 01</div>
+          <h3>勘察布点</h3>
+          <p>坡体分区、通视与遮挡核查，确定点位与基线。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 02</div>
+          <h3>设备安装</h3>
+          <p>抱箍固定、太阳能供电、通信联调，单点 1 天。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 03</div>
+          <h3>基线建模</h3>
+          <p>接入地形、地层与历史形变，建立初始孪生体。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 04</div>
+          <h3>阈值整定</h3>
+          <p>按坡体与雨季分段设置速率、累计量与雨强阈值。</p>
+        </div>
+        <div class="flow-step is-key">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 05</div>
+          <h3>推演发布</h3>
+          <p>位移场反演 + 失稳概率，生成分级预警与影响范围。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 06</div>
+          <h3>复核迭代</h3>
+          <p>现场复核回填，校准阈值与模型参数。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 核心能力 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>能力</div>
+        <h2>六项能力，覆盖“测得到”到“报得准”</h2>
+        <p class="lead">设备只是入口，真正决定准确率的是多源数据的联合判据。</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <span class="c-no">01</span>
+          <h3>GNSS 位移</h3>
+          <p>水平 ±3mm、垂直 ±5mm，30 秒采样，捕捉蠕变加速段。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">02</span>
+          <h3>裂缝监测</h3>
+          <p>拉绳与振弦双原理，0.1mm 分辨率，温度自动补偿。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">03</span>
+          <h3>雨量与雨强</h3>
+          <p>分钟级雨强与累计雨量，直接进入失稳概率模型。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">04</span>
+          <h3>土壤含水率</h3>
+          <p>分层埋设，识别入渗锋面与饱和层位。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">05</span>
+          <h3>InSAR 面域形变</h3>
+          <p>卫星影像回溯三年形变，找出还没布点的隐患坡体。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">06</span>
+          <h3>视觉复核</h3>
+          <p>现场相机与无人机影像比对，排除施工与遮挡造成的误判。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 参数 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>参数</div>
+        <h2>关键设备与参数</h2>
+        <p class="lead">以下为典型配置，实际以选型清单与现场踏勘为准。</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="spec">
+          <caption class="sr-only">滑坡监测预警典型设备参数</caption>
+          <thead><tr><th scope="col">设备</th><th scope="col">量程</th><th scope="col">精度</th><th scope="col">防护</th><th scope="col">通信</th><th scope="col">供电</th></tr></thead>
+          <tbody><tr><td data-label="设备">GNSS 位移站</td><td class="num" data-label="量程">0–1000 mm</td><td class="num" data-label="精度">±3 mm + 0.5 ppm</td><td class="num" data-label="防护">IP67</td><td class="num" data-label="通信">4G / 北斗</td><td class="num" data-label="供电">太阳能 60W + 12Ah</td></tr><tr><td data-label="设备">裂缝计</td><td class="num" data-label="量程">0–100 mm</td><td class="num" data-label="精度">±0.1 mm</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">RS485 / LoRa</td><td class="num" data-label="供电">总线供电</td></tr><tr><td data-label="设备">雨量计</td><td class="num" data-label="量程">0–8 mm/min</td><td class="num" data-label="精度">±2%</td><td class="num" data-label="防护">IP66</td><td class="num" data-label="通信">4G</td><td class="num" data-label="供电">太阳能 20W</td></tr><tr><td data-label="设备">土壤含水率</td><td class="num" data-label="量程">0–100% VWC</td><td class="num" data-label="精度">±3%</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">LoRa</td><td class="num" data-label="供电">锂电 5 年</td></tr></tbody>
+        </table>
+      </div>
+      <p class="spec-note">参数为示例配置；高寒、强风或深厚覆盖层坡体需另行选型。</p>
+    </div>
+  </section>
+
+  <!-- 07 部署 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>部署</div>
+        <h2>部署条件</h2>
+        <p class="lead">不挑场地，但要提前确认四件事。</p>
+      </div>
+      <div class="deploy-grid">
+        <div class="deploy">
+          <div class="k">场地</div>
+          <div class="v">坡体通视，避开树冠、广告牌与在建工程遮挡</div>
+        </div>
+        <div class="deploy">
+          <div class="k">供电</div>
+          <div class="v">太阳能 60W + 12Ah 蓄电池，连续阴雨 7 天</div>
+        </div>
+        <div class="deploy">
+          <div class="k">网络</div>
+          <div class="v">4G 为主；无信号区走北斗短报文</div>
+        </div>
+        <div class="deploy">
+          <div class="k">周期</div>
+          <div class="v">单点 7–10 天完成安装与基线建模（示例）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 案例 -->
+  <section class="p-sec case-band">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>案例</div>
+        <h2>38 分钟，从橙色预警到封路</h2>
+        <p class="lead">某山地城市的一处公路边坡，坡脚有 3 户民房。连续降雨第 3 天，系统给出橙色预警。</p>
+      </div>
+      <div class="case-figures">
+        <div class="case-figure">
+          <b>38<i>分钟</i></b>
+          <span>预警到滑塌</span>
+        </div>
+        <div class="case-figure">
+          <b>26<i>个</i></b>
+          <span>布设点位</span>
+        </div>
+        <div class="case-figure">
+          <b>11<i>人</i></b>
+          <span>提前转移（3 户）</span>
+        </div>
+      </div>
+      <blockquote class="case-quote">
+        “以前是靠雨量筒和电话，现在是看着位移曲线做决定。那天晚上雨很大，但人是提前走的。”
+        <cite>某市地灾防治负责人 · 示例</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 09 相关产品 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>相关</div>
+        <h2>同一套底座上的其他能力</h2>
+        <p class="lead">数据、模型与派单通道共用，不用重复建设。</p>
+      </div>
+      <div class="related-grid">
+        <a class="related" href="waterlogging.html">
+          <div class="ph"><img src="../assets/img/waterlogging.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">内涝</div>
+            <h3>城市内涝监测预警</h3>
+            <span>积水、雨量、管网液位与泵站联动，提前 30 分钟封路。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="typhoon.html">
+          <div class="ph"><img src="../assets/img/typhoon.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">台风</div>
+            <h3>热带气旋监测预警</h3>
+            <span>路径集合叠加风雨潮影响，登陆前完成转移推演。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="../index.html#platform">
+          <div class="ph"><img src="../assets/img/hero-terrain.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">平台</div>
+            <h3>数字孪生底座</h3>
+            <span>感知接入、建模、推演与派单，在同一套坐标里完成。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 FAQ -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>坡体没有 4G 信号，还能装吗？</summary>
+          <div class="a">可以。采集端用 LoRa 自组网汇聚到网关，网关走北斗短报文回传，单包可压到 200 字节以内，10 分钟一包。</div>
+        </details>
+        <details>
+          <summary>误报怎么控制？</summary>
+          <div class="a">三道：设备级剔除温度与施工扰动；模型级用位移速率与雨量联合判据，不只看单点阈值；流程级要求红色预警前完成一次人工或视觉复核。</div>
+        </details>
+        <details>
+          <summary>从签约到上线要多久？</summary>
+          <div class="a">单点 7–10 天；一个 20–30 点的隐患坡体，通常 3–4 周完成安装、建模与阈值整定。</div>
+        </details>
+        <details>
+          <summary>能接进我们已有的应急平台吗？</summary>
+          <div class="a">提供 HTTP/Webhook 与 MQTT 接口，预警等级、点位、影响范围按你们的字段映射，不改你们既有流程。</div>
+        </details>
+        <details>
+          <summary>设备被偷或被破坏怎么办？</summary>
+          <div class="a">抱箍加防盗螺丝固定，倾倒与位移触发离线告警；重要点位可加装相机取证。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 CTA -->
+  <section class="p-cta">
+    <div class="container p-cta-inner">
+      <div>
+        <h2>带上一个坡体点位，<br>我们在孪生体里跑一遍。</h2>
+        <p>30 分钟演示，用你的地形与历史雨量，出一版失稳概率曲线。</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../index.html#contact">
+          <span>预约演示</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="waterlogging.html">
+          <span>下一个：内涝监测预警</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <b>智感科技</b>
+        <p>数字孪生与具身智能驱动的灾害监测预警服务商。让每一处风险可计算、可预警、可处置。</p>
+        <p class="f-contact">400-000-0000 ／ contact@example.com</p>
+      </div>
+      <div class="f-col">
+        <h3>产品</h3>
+        <a href="landslide.html">滑坡监测预警</a>
+        <a href="waterlogging.html">内涝监测预警</a>
+        <a href="typhoon.html">热带气旋监测预警</a>
+        <a href="../robotics.html">具身智能巡检</a>
+      </div>
+      <div class="f-col">
+        <h3>平台与方案</h3>
+        <a href="../platform.html">数字孪生底座</a>
+        <a href="../solutions.html#emergency">应急管理</a>
+        <a href="../solutions.html#water">水利水务</a>
+        <a href="../solutions.html#meteorology">气象</a>
+      </div>
+      <div class="f-col">
+        <h3>公司</h3>
+        <a href="../about.html">关于我们</a>
+        <a href="../cases.html">案例中心</a>
+        <a href="../resources.html">资源中心</a>
+        <a href="../contact.html">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><span>© 2026 智感科技</span><span>京ICP备00000000号</span><span>京公网安备 00000000000000号</span></div>
+      <div><span><a href="../about.html">隐私政策</a></span><span><a href="../about.html">无障碍声明</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内涝监测预警｜把城市积水提前 30 分钟说清楚</title>
+<meta name="description" content="积水、雨量、管网液位与泵站状态联动，在下穿隧道与易涝点形成分级预警，直达网格员与封路责任人。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="内涝监测预警｜把城市积水提前 30 分钟说清楚">
+<meta property="og:description" content="积水、雨量、管网液位与泵站状态联动，在下穿隧道与易涝点形成分级预警，直达网格员与封路责任人。">
+<link rel="preload" as="image" href="../assets/img/waterlogging.jpg">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "内涝监测预警",
+  "description": "积水、雨量、管网液位与泵站状态联动，在下穿隧道与易涝点形成分级预警，直达网格员与封路责任人。",
+  "brand": {
+    "@type": "Brand",
+    "name": "智感科技"
+  },
+  "category": "灾害监测预警"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "断网了还能预警吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "站点本地缓存 7 天数据，阈值判断在边缘侧也跑一份，恢复后补传；隧道场景建议加光纤或 LoRa 中继。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "和老泵站、老管网系统怎么接？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "通过 Modbus / OPC 或厂商 API 读泵站状态，写回启停建议；管网模型支持导入 CAD 与 GIS 管线段。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "视频识别会不会涉及隐私？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "只识别人形轮廓与水位尺读数，不存人脸、不做人脸比对，视频本地留存 7 天。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "积水多深才触发预警？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按点位分级配置。下穿隧道一般 15cm 黄色、25cm 橙色、30cm 红色，具体以你们的处置预案为准。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "网格员怎么收到？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "短信、电话外呼、政务微信/钉钉、APP 四通道，按责任人分组，未确认自动升级到上一级。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" aria-label="智感科技 GEO · TWIN 首页">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="29" height="29" rx="4" stroke="#16B8C8" stroke-opacity=".7"/>
+        <path d="M5 20c4-7 8-9 12-6.5S24 19 25 15" stroke="#0B7A85" stroke-width="1.2"/>
+        <path d="M5 24c4-6 8-8 12-5.5S24 23 25 19" stroke="#16B8C8" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M5 16c4-6 8-8 12-5.5S24 15 25 11" stroke="#16B8C8" stroke-opacity=".45" stroke-width="1"/>
+      </svg>
+      <b>智感科技</b><span>GEO · TWIN</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#products" class="is-active" aria-current="page">产品</a>
+      <a href="../platform.html">平台</a>
+      <a href="../solutions.html">解决方案</a>
+      <a href="../cases.html">案例</a>
+      <a href="../resources.html">资源</a>
+      <a href="../about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">
+        <span>预约演示</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#04121A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="../index.html#products">产品</a>
+  <a href="../platform.html">平台</a>
+  <a href="../solutions.html">解决方案</a>
+  <a href="../cases.html">案例</a>
+  <a href="../resources.html">资源</a>
+  <a href="../about.html">关于</a>
+  <a class="btn btn-primary" href="../index.html#contact">
+    <span>预约演示</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- 01 页头 -->
+  <section class="p-hero" aria-label="内涝监测预警">
+    <div class="container p-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><i>/</i>
+          <a href="../index.html#products">产品</a><i>/</i>
+          <span aria-current="page">内涝监测预警</span>
+        </nav>
+        <h1>把城市积水，<br>提前 30 分钟说清楚</h1>
+        <p class="sub">积水、雨量、管网液位与泵站状态联动，在下穿隧道与易涝点形成分级预警，直达网格员与封路责任人。</p>
+        <div class="p-metrics-row">
+        <div class="p-metric">
+          <span class="val"><b data-count="30">30</b><i>分钟</i></span>
+          <span>平均预警提前量</span>
+        </div>
+        <div class="p-metric">
+          <span class="val"><b data-count="132">132</b><i>个</i></span>
+          <span>易涝点接入</span>
+        </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="../index.html#contact">
+            <span>预约演示</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="../resources.html">
+            <span>下载选型手册</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v7M4.5 7 8 10.5 11.5 7M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <figure class="p-hero-media">
+        <img src="../assets/img/waterlogging.jpg" alt="夜间城市下穿隧道积水，橙色警示灯倒影" width="1600" height="1100" fetchpriority="high">
+        <figcaption>下穿隧道 · 水位 / 视频 / 泵站</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 痛点 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>问题</div>
+        <h2>三个卡点，让内涝预警停在纸面</h2>
+        <p class="lead">水涨得比人快。看不见水深、算不准汇水、叫不动人，任何一环都会让预警落空。</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="idx">01</span>
+          <h3>下穿隧道，是最大的盲区</h3>
+          <p>积水上涨只要十几分钟。视频看不到水深，人赶到时已经封不了路。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">02</span>
+          <h3>雨强与管网液位，不同步</h3>
+          <p>只看雨量不看管网，预警要么发早了没人信，要么发晚了来不及。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">03</span>
+          <h3>预警发出去，没人到场</h3>
+          <p>消息丢进工作群，没有责任人、没有回执、没有闭环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 系统组成 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>组成</div>
+        <h2>四层组成，从井下到网格</h2>
+        <p class="lead">把分散的泵站、管网与视频接进同一张图，预警才有依据。</p>
+      </div>
+      <div class="sys-grid">
+        <div class="sys">
+          <span class="no">01</span>
+          <h3>感知层</h3>
+          <ul><li>雷达水位</li><li>电子水尺</li><li>雨量</li><li>流量</li><li>视频</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">02</span>
+          <h3>传输层</h3>
+          <ul><li>4G 公网</li><li>NB-IoT</li><li>光纤回传</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">03</span>
+          <h3>平台层</h3>
+          <ul><li>管网数字孪生</li><li>汇水推演</li><li>泵站调度</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">04</span>
+          <h3>应用层</h3>
+          <ul><li>网格预警</li><li>封路建议</li><li>处置回执</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 工作流程 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>流程</div>
+        <h2>六步，把一条管网变成可推演的孪生体</h2>
+        <p class="lead">先摸清管网，再谈预警；否则只是把短信发得更快。</p>
+      </div>
+      <div class="flow" data-reveal>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 01</div>
+          <h3>普查建档</h3>
+          <p>易涝点、检查井、排放口与历史积水台账核对。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 02</div>
+          <h3>点位布设</h3>
+          <p>隧道、涵洞、河道断面按风险等级布点。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 03</div>
+          <h3>管网建模</h3>
+          <p>导入管径、坡度、流向与泵站能力，建立汇水模型。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 04</div>
+          <h3>阈值整定</h3>
+          <p>分点位设置水深、涨幅与雨强组合阈值。</p>
+        </div>
+        <div class="flow-step is-key">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 05</div>
+          <h3>联动发布</h3>
+          <p>预警同步到网格员、交警与泵站，附封路建议。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 06</div>
+          <h3>处置复盘</h3>
+          <p>回执与实测积水回填，修正模型与阈值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 核心能力 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>能力</div>
+        <h2>六项能力，从“看见水”到“拦住车”</h2>
+        <p class="lead">不新增杆件也能起步：先用既有视频与泵站数据，再补关键点位。</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <span class="c-no">01</span>
+          <h3>雷达水位</h3>
+          <p>非接触测量，泥沙与漂浮物不影响，精度 ±1cm。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">02</span>
+          <h3>电子水尺</h3>
+          <p>隧道、涵洞贴壁安装，2m 量程覆盖绝大多数积水。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">03</span>
+          <h3>雨量站</h3>
+          <p>分钟级雨强，支撑短临预报与内涝模型率定。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">04</span>
+          <h3>多普勒流量</h3>
+          <p>管网与河道流速流量，识别顶托与倒灌。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">05</span>
+          <h3>视频积水识别</h3>
+          <p>既有球机接入，AI 读水位尺，不新增杆件。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">06</span>
+          <h3>泵站联动</h3>
+          <p>液位到阈值自动启泵，并回传运行状态与故障。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 参数 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>参数</div>
+        <h2>关键设备与参数</h2>
+        <p class="lead">隧道、河道、检查井三种场景，配置略有差异。</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="spec">
+          <caption class="sr-only">内涝监测预警典型设备参数</caption>
+          <thead><tr><th scope="col">设备</th><th scope="col">量程</th><th scope="col">精度</th><th scope="col">防护</th><th scope="col">通信</th><th scope="col">供电</th></tr></thead>
+          <tbody><tr><td data-label="设备">雷达水位计</td><td class="num" data-label="量程">0–5 m</td><td class="num" data-label="精度">±1 cm</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">4G / RS485</td><td class="num" data-label="供电">太阳能 + 蓄电池</td></tr><tr><td data-label="设备">电子水尺</td><td class="num" data-label="量程">0–2 m</td><td class="num" data-label="精度">±1 cm</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">NB-IoT</td><td class="num" data-label="供电">锂电 3 年</td></tr><tr><td data-label="设备">雨量计</td><td class="num" data-label="量程">0–8 mm/min</td><td class="num" data-label="精度">±2%</td><td class="num" data-label="防护">IP66</td><td class="num" data-label="通信">4G</td><td class="num" data-label="供电">太阳能 20W</td></tr><tr><td data-label="设备">多普勒流量计</td><td class="num" data-label="量程">0–10 m³/s</td><td class="num" data-label="精度">±2%</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">4G</td><td class="num" data-label="供电">市电 / 太阳能</td></tr></tbody>
+        </table>
+      </div>
+      <p class="spec-note">参数为示例配置；强腐蚀或高泥沙水体需选用防腐探头。</p>
+    </div>
+  </section>
+
+  <!-- 07 部署 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>部署</div>
+        <h2>部署条件</h2>
+        <p class="lead">大部分点位可在不停水、不开挖的前提下完成。</p>
+      </div>
+      <div class="deploy-grid">
+        <div class="deploy">
+          <div class="k">点位</div>
+          <div class="v">检查井、河道断面、下穿隧道入口与最低点</div>
+        </div>
+        <div class="deploy">
+          <div class="k">供电</div>
+          <div class="v">市电优先；无市电点位用太阳能 + 蓄电池</div>
+        </div>
+        <div class="deploy">
+          <div class="k">网络</div>
+          <div class="v">4G / NB-IoT；隧道内加光纤或 LoRa 中继</div>
+        </div>
+        <div class="deploy">
+          <div class="k">周期</div>
+          <div class="v">单点 3–5 天；管网建模另计约 2 周（示例）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 案例 -->
+  <section class="p-sec case-band">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>案例</div>
+        <h2>41%，一个汛期的封路时长变化</h2>
+        <p class="lead">某沿海城市 132 个易涝点接入后，2025 年汛期下穿隧道积水封路时长下降 41%，无车辆被困。</p>
+      </div>
+      <div class="case-figures">
+        <div class="case-figure">
+          <b>41<i>%</i></b>
+          <span>封路时长下降</span>
+        </div>
+        <div class="case-figure">
+          <b>132<i>个</i></b>
+          <span>易涝点接入</span>
+        </div>
+        <div class="case-figure">
+          <b>18<i>处</i></b>
+          <span>下穿隧道联动</span>
+        </div>
+      </div>
+      <blockquote class="case-quote">
+        “封路不再是看到积水才封。提前 20 分钟，就能把车挡在外面。”
+        <cite>某区排水公司调度员 · 示例</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 09 相关产品 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>相关</div>
+        <h2>同一套底座上的其他能力</h2>
+        <p class="lead">雨量、水位与视频可以复用，不用每个灾种建一套。</p>
+      </div>
+      <div class="related-grid">
+        <a class="related" href="landslide.html">
+          <div class="ph"><img src="../assets/img/slope-station.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">滑坡</div>
+            <h3>滑坡监测预警</h3>
+            <span>位移、裂缝、雨量与含水率合一，按红橙黄蓝分级直达责任人。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="typhoon.html">
+          <div class="ph"><img src="../assets/img/typhoon.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">台风</div>
+            <h3>热带气旋监测预警</h3>
+            <span>路径集合叠加风雨潮影响，登陆前完成转移推演。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="../index.html#platform">
+          <div class="ph"><img src="../assets/img/hero-terrain.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">平台</div>
+            <h3>数字孪生底座</h3>
+            <span>感知接入、建模、推演与派单，在同一套坐标里完成。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 FAQ -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>断网了还能预警吗？</summary>
+          <div class="a">站点本地缓存 7 天数据，阈值判断在边缘侧也跑一份，恢复后补传；隧道场景建议加光纤或 LoRa 中继。</div>
+        </details>
+        <details>
+          <summary>和老泵站、老管网系统怎么接？</summary>
+          <div class="a">通过 Modbus / OPC 或厂商 API 读泵站状态，写回启停建议；管网模型支持导入 CAD 与 GIS 管线段。</div>
+        </details>
+        <details>
+          <summary>视频识别会不会涉及隐私？</summary>
+          <div class="a">只识别人形轮廓与水位尺读数，不存人脸、不做人脸比对，视频本地留存 7 天。</div>
+        </details>
+        <details>
+          <summary>积水多深才触发预警？</summary>
+          <div class="a">按点位分级配置。下穿隧道一般 15cm 黄色、25cm 橙色、30cm 红色，具体以你们的处置预案为准。</div>
+        </details>
+        <details>
+          <summary>网格员怎么收到？</summary>
+          <div class="a">短信、电话外呼、政务微信/钉钉、APP 四通道，按责任人分组，未确认自动升级到上一级。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 CTA -->
+  <section class="p-cta">
+    <div class="container p-cta-inner">
+      <div>
+        <h2>把你们最堵的那处下穿，<br>交给我们跑一遍。</h2>
+        <p>带上一次历史积水记录，我们复原一遍汇水过程，看预警能提前多久。</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../index.html#contact">
+          <span>预约演示</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="typhoon.html">
+          <span>下一个：热带气旋监测预警</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <b>智感科技</b>
+        <p>数字孪生与具身智能驱动的灾害监测预警服务商。让每一处风险可计算、可预警、可处置。</p>
+        <p class="f-contact">400-000-0000 ／ contact@example.com</p>
+      </div>
+      <div class="f-col">
+        <h3>产品</h3>
+        <a href="landslide.html">滑坡监测预警</a>
+        <a href="waterlogging.html">内涝监测预警</a>
+        <a href="typhoon.html">热带气旋监测预警</a>
+        <a href="../robotics.html">具身智能巡检</a>
+      </div>
+      <div class="f-col">
+        <h3>平台与方案</h3>
+        <a href="../platform.html">数字孪生底座</a>
+        <a href="../solutions.html#emergency">应急管理</a>
+        <a href="../solutions.html#water">水利水务</a>
+        <a href="../solutions.html#meteorology">气象</a>
+      </div>
+      <div class="f-col">
+        <h3>公司</h3>
+        <a href="../about.html">关于我们</a>
+        <a href="../cases.html">案例中心</a>
+        <a href="../resources.html">资源中心</a>
+        <a href="../contact.html">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><span>© 2026 智感科技</span><span>京ICP备00000000号</span><span>京公网安备 00000000000000号</span></div>
+      <div><span><a href="../about.html">隐私政策</a></span><span><a href="../about.html">无障碍声明</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

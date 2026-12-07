@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>具身智能巡检｜人到不了的地方，让机器去</title>
+<meta name="description" content="四足机器人、无人机与履带平台，在雨雾、陡坡、积水与有毒气体环境中替代人工巡检；数据实时回传数字孪生体，异常自动生成工单。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="具身智能巡检｜人到不了的地方，让机器去">
+<meta property="og:description" content="三种形态覆盖变电站、隧道、边坡与化工园区，巡检数据自动入库并生成工单。">
+<link rel="preload" as="image" href="assets/img/robot-dog.jpg">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/product.css">
+<link rel="stylesheet" href="assets/css/subpage.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "具身智能巡检",
+  "description": "四足机器人、无人机与履带平台组成的具身智能巡检方案，面向变电站、隧道、边坡与化工园区。",
+  "brand": { "@type": "Brand", "name": "智感科技" },
+  "category": "智能巡检"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"下雨天能巡检吗？","acceptedAnswer":{"@type":"Answer","text":"四足与履带平台整机 IP65，可在中雨与积水路面作业；多旋翼在 6 级风以下作业，雷暴与强对流天气停飞。"}},
+    {"@type":"Question","name":"现场没有网络怎么办？","acceptedAnswer":{"@type":"Answer","text":"任务与地图预先下发到机载边缘计算单元，断网时本地完成识别与存储，恢复后按序补传。"}},
+    {"@type":"Question","name":"和数字孪生底座是什么关系？","acceptedAnswer":{"@type":"Answer","text":"机器人是底座的移动传感器：点位、航线、影像与识别结果都写回同一套坐标，异常直接生成工单。"}},
+    {"@type":"Question","name":"人机混行怎么保证安全？","acceptedAnswer":{"@type":"Answer","text":"激光雷达与超声双重避障，靠近人员自动降速停机；远程接管有一键急停，作业区设置电子围栏。"}},
+    {"@type":"Question","name":"一台机器人能替代几个人？","acceptedAnswer":{"@type":"Answer","text":"按场景差异较大。变电站日常巡检通常替代 1–2 人的整班工作量，具体以点位数量与单次任务时长核算。"}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="智感科技 GEO · TWIN 首页">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="29" height="29" rx="4" stroke="#16B8C8" stroke-opacity=".7"/>
+        <path d="M5 20c4-7 8-9 12-6.5S24 19 25 15" stroke="#0B7A85" stroke-width="1.2"/>
+        <path d="M5 24c4-6 8-8 12-5.5S24 23 25 19" stroke="#16B8C8" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M5 16c4-6 8-8 12-5.5S24 15 25 11" stroke="#16B8C8" stroke-opacity=".45" stroke-width="1"/>
+      </svg>
+      <b>智感科技</b><span>GEO · TWIN</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html#products" class="is-active" aria-current="page">产品</a>
+      <a href="platform.html">平台</a>
+      <a href="solutions.html">解决方案</a>
+      <a href="cases.html">案例</a>
+      <a href="resources.html">资源</a>
+      <a href="about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="index.html#contact">
+        <span>预约演示</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#04121A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="index.html#products">产品</a>
+  <a href="platform.html">平台</a>
+  <a href="solutions.html">解决方案</a>
+  <a href="cases.html">案例</a>
+  <a href="resources.html">资源</a>
+  <a href="about.html">关于</a>
+  <a class="btn btn-primary" href="index.html#contact">
+    <span>预约演示</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- 01 页头 -->
+  <section class="s-hero" aria-label="具身智能巡检">
+    <div class="container s-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><i>/</i>
+          <a href="index.html#products">产品</a><i>/</i>
+          <span aria-current="page">具身智能巡检</span>
+        </nav>
+        <div class="eyebrow"><i aria-hidden="true"></i>具身智能 · 巡检</div>
+        <h1 style="margin-top:18px">人到不了的地方，<br>让机器去</h1>
+        <p class="sub">四足机器人、无人机与履带平台，在雨雾、陡坡、积水与有毒气体环境中替代人工巡检，数据实时回传孪生体。</p>
+        <div class="p-metrics-row">
+          <div class="p-metric">
+            <span class="val"><b data-count="30">30</b><i class="deg">°</i></span>
+            <span>最大爬坡</span>
+          </div>
+          <div class="p-metric">
+            <span class="val"><b data-count="20">20</b><i>cm</i></span>
+            <span>涉水深度</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="index.html#contact">
+            <span>预约演示</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="resources.html">
+            <span>下载作业手册</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v7M4.5 7 8 10.5 11.5 7M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <figure class="p-hero-media">
+        <img src="assets/img/robot-dog.jpg" alt="四足机器人在雨雾中的变电站内巡检" width="1600" height="1067" fetchpriority="high">
+        <figcaption>四足机器人 · 变电站巡检 / 雨雾环境</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 为什么 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>问题</div>
+        <h2>三种现场，人不该再进去</h2>
+        <p class="lead">不是用机器替代人，而是把人从高风险、低价值的重复劳动里换出来。</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="idx">01</span>
+          <h3>夜间暴雨，视线为零</h3>
+          <p>手电和雨衣解决不了能见度。人走一趟两小时，真正看清的只有几个点。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">02</span>
+          <h3>有毒气体与有限空间</h3>
+          <p>管廊、污水井、化工装置区，按规程本就不该靠人频繁进入。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">03</span>
+          <h3>陡坡与积水，走不到点位</h3>
+          <p>边坡后缘、隧道最低点、堤坝背水坡，恰恰是最需要看的地方。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 三种形态 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>形态</div>
+        <h2>三种形态，按场景选</h2>
+        <p class="lead">不追求一台机器打天下。地面、空中、轨道各管一段，任务在平台侧统一编排。</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-card">
+          <span class="no">01 / GROUND</span>
+          <h3>四足机器人</h3>
+          <div class="sub">楼梯、碎石、草地与积水路面</div>
+          <dl>
+            <div class="row"><dt>爬坡</dt><dd>30°</dd></div>
+            <div class="row"><dt>涉水</dt><dd>20 cm</dd></div>
+            <div class="row"><dt>续航</dt><dd>2.5 h</dd></div>
+            <div class="row"><dt>负载</dt><dd>12 kg</dd></div>
+          </dl>
+        </div>
+        <div class="form-card">
+          <span class="no">02 / AIR</span>
+          <h3>多旋翼无人机</h3>
+          <div class="sub">大范围边坡、河道与灾后快速普查</div>
+          <dl>
+            <div class="row"><dt>续航</dt><dd>45 min</dd></div>
+            <div class="row"><dt>抗风</dt><dd>6 级</dd></div>
+            <div class="row"><dt>图传</dt><dd>10 km</dd></div>
+            <div class="row"><dt>挂载</dt><dd>3 kg</dd></div>
+          </dl>
+        </div>
+        <div class="form-card">
+          <span class="no">03 / TRACK</span>
+          <h3>履带平台</h3>
+          <div class="sub">管廊、隧道与化工厂区的重载巡检</div>
+          <dl>
+            <div class="row"><dt>爬坡</dt><dd>35°</dd></div>
+            <div class="row"><dt>越障</dt><dd>25 cm</dd></div>
+            <div class="row"><dt>续航</dt><dd>6 h</dd></div>
+            <div class="row"><dt>负载</dt><dd>40 kg</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 六项能力 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>能力</div>
+        <h2>六项能力，从走到看，再到回传</h2>
+        <p class="lead">机器人只是载体；识别、定位与入库，才决定巡检有没有用。</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-item"><span class="c-no">01</span><h3>自主导航</h3><p>激光 SLAM 与 GNSS 融合，预置航线可复用，也可临时改道。</p></div>
+        <div class="cap-item"><span class="c-no">02</span><h3>多传感挂载</h3><p>可见光、红外、气体、声学与激光，按任务换挂载。</p></div>
+        <div class="cap-item"><span class="c-no">03</span><h3>边缘识别</h3><p>表计读数、渗水、裂缝、未戴安全帽，机载算力本地判定。</p></div>
+        <div class="cap-item"><span class="c-no">04</span><h3>远程接管</h3><p>低延迟图传与一键急停，复杂工况且由人接手。</p></div>
+        <div class="cap-item"><span class="c-no">05</span><h3>任务编排</h3><p>按班次、点位与优先级排任务，多机协同不撞线。</p></div>
+        <div class="cap-item"><span class="c-no">06</span><h3>自主充电</h3><p>任务结束自动回巢，电量与健康状态回传平台。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 流程 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>流程</div>
+        <h2>五步，一次任务闭环</h2>
+        <p class="lead">从下发到复核，全部在同一个工单里，不需要另开一套巡检系统。</p>
+      </div>
+      <div class="flow flow--5">
+        <div class="flow-step"><span class="dot"></span><div class="n">STEP 01</div><h3>任务下发</h3><p>选点位、航线、挂载与时间窗。</p></div>
+        <div class="flow-step"><span class="dot"></span><div class="n">STEP 02</div><h3>自主巡检</h3><p>按航线执行，异常点自动停留补拍。</p></div>
+        <div class="flow-step is-key"><span class="dot"></span><div class="n">STEP 03</div><h3>边缘识别</h3><p>本地判定缺陷，弱网也不丢结果。</p></div>
+        <div class="flow-step"><span class="dot"></span><div class="n">STEP 04</div><h3>回传入库</h3><p>影像与读数落到孪生体对应构件。</p></div>
+        <div class="flow-step"><span class="dot"></span><div class="n">STEP 05</div><h3>工单复核</h3><p>异常生成工单，人工确认后闭环。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 场景 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>场景</div>
+        <h2>四个已经跑起来的场景</h2>
+        <p class="lead">每个场景都有固定的点位表与判定规则，不靠现场临时发挥。</p>
+      </div>
+      <div class="scene-grid">
+        <div class="scene"><span class="no">01</span><h3>变电站</h3><p>表计读数、油位、渗漏、发热与异物，按设备区规划航线。</p></div>
+        <div class="scene"><span class="no">02</span><h3>隧道与管廊</h3><p>渗水、裂缝、照明与积水，履带平台在无 GPS 环境自主行走。</p></div>
+        <div class="scene"><span class="no">03</span><h3>公路边坡</h3><p>坡面裂缝、落石与排水沟堵塞，无人机做面域、四足做近景。</p></div>
+        <div class="scene"><span class="no">04</span><h3>化工园区</h3><p>气体泄漏、阀门状态与人员违规，替代高频次人工进入。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 案例 -->
+  <section class="p-sec case-band">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>案例</div>
+        <h2>3 台机器，一周 42 次巡检</h2>
+        <p class="lead">某 220kV 变电站部署 3 台四足机器人，替代夜间与恶劣天气的人工例行巡检，缺陷发现时间从“第二天”提前到“当班”。</p>
+      </div>
+      <div class="case-figures">
+        <div class="case-figure"><b>3<i>台</i></b><span>四足机器人</span></div>
+        <div class="case-figure"><b>42<i>次</i></b><span>每周巡检</span></div>
+        <div class="case-figure"><b>63<i>%</i></b><span>人工时长下降</span></div>
+      </div>
+      <blockquote class="case-quote">
+        “以前夜班两个人走一圈要两个半小时，现在机器跑，人只看它标出来的异常。”
+        <cite>某变电站运维班组长 · 示例</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 08 相关 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>相关</div>
+        <h2>巡检之外，同一套底座还能做什么</h2>
+        <p class="lead">机器看到的，直接进孪生体；和监测数据一起参与推演。</p>
+      </div>
+      <div class="related-grid">
+        <a class="related" href="products/landslide.html">
+          <div class="ph"><img src="assets/img/slope-station.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd"><div class="tag">滑坡</div><h3>滑坡监测预警</h3><span>位移、裂缝、雨量与含水率合一，分级直达责任人。</span><div class="arrow">了解更多 →</div></div>
+        </a>
+        <a class="related" href="products/waterlogging.html">
+          <div class="ph"><img src="assets/img/waterlogging.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd"><div class="tag">内涝</div><h3>城市内涝监测预警</h3><span>积水、雨量、管网液位与泵站联动，提前 30 分钟封路。</span><div class="arrow">了解更多 →</div></div>
+        </a>
+        <a class="related" href="platform.html">
+          <div class="ph"><img src="assets/img/hero-terrain.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd"><div class="tag">平台</div><h3>数字孪生底座</h3><span>接入、建模、推演与派单，在同一套坐标里完成。</span><div class="arrow">了解更多 →</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FAQ -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details><summary>下雨天能巡检吗？</summary><div class="a">四足与履带平台整机 IP65，可在中雨与积水路面作业；多旋翼在 6 级风以下作业，雷暴与强对流天气停飞。</div></details>
+        <details><summary>现场没有网络怎么办？</summary><div class="a">任务与地图预先下发到机载边缘计算单元，断网时本地完成识别与存储，恢复后按序补传。</div></details>
+        <details><summary>和数字孪生底座是什么关系？</summary><div class="a">机器人是底座的移动传感器：点位、航线、影像与识别结果都写回同一套坐标，异常直接生成工单。</div></details>
+        <details><summary>人机混行怎么保证安全？</summary><div class="a">激光雷达与超声双重避障，靠近人员自动降速停机；远程接管有一键急停，作业区设置电子围栏。</div></details>
+        <details><summary>一台机器人能替代几个人？</summary><div class="a">按场景差异较大。变电站日常巡检通常替代 1–2 人的整班工作量，具体以点位数量与单次任务时长核算。</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 CTA -->
+  <section class="p-cta">
+    <div class="container p-cta-inner">
+      <div>
+        <h2>挑一个点位，<br>让机器先跑一趟。</h2>
+        <p>带上你们的巡检路线，我们出一版任务编排与替代工时测算。</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="index.html#contact">
+          <span>预约演示</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="platform.html">
+          <span>看平台底座</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <b>智感科技</b>
+        <p>数字孪生与具身智能驱动的灾害监测预警服务商。让每一处风险可计算、可预警、可处置。</p>
+        <p class="f-contact">400-000-0000 ／ contact@example.com</p>
+      </div>
+      <div class="f-col">
+        <h3>产品</h3>
+        <a href="products/landslide.html">滑坡监测预警</a>
+        <a href="products/waterlogging.html">内涝监测预警</a>
+        <a href="products/typhoon.html">热带气旋监测预警</a>
+        <a href="robotics.html">具身智能巡检</a>
+      </div>
+      <div class="f-col">
+        <h3>平台与方案</h3>
+        <a href="platform.html">数字孪生底座</a>
+        <a href="solutions.html#emergency">应急管理</a>
+        <a href="solutions.html#water">水利水务</a>
+        <a href="solutions.html#meteorology">气象</a>
+      </div>
+      <div class="f-col">
+        <h3>公司</h3>
+        <a href="about.html">关于我们</a>
+        <a href="cases.html">案例中心</a>
+        <a href="resources.html">资源中心</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><span>© 2026 智感科技</span><span>京ICP备00000000号</span><span>京公网安备 00000000000000号</span></div>
+      <div><span><a href="about.html">隐私政策</a></span><span><a href="about.html">无障碍声明</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

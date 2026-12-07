@@ -1,0 +1,109 @@
+/* ============================================================
+   tokens.css — 设计变量（唯一色值/字号/间距来源）
+   对应《企业官网设计文档》v2.0 附录 C
+   ============================================================ */
+
+:root{
+  /* ---- 表面：页面只用这四档 ---- */
+  --surface:#FFFFFF;
+  --surface-2:#F5F8FB;
+  --surface-3:#EDF2F7;
+  --cyan-tint:#E8F4F6;
+
+  /* ---- 线与描边 ---- */
+  --line:#E2E9F1;
+  --line-strong:#C9D5E3;
+
+  /* ---- 文字 ---- */
+  --ink-900:#0A1220;
+  --body:#3A4759;
+  --muted:#5C6C80;
+  --faint:#5F6F82;
+
+  /* ---- 品牌 ---- */
+  --cyan-500:#16B8C8;
+  --cyan-600:#0FA3B1;
+  --cyan-700:#0B7A85;
+  --cyan-200:#7FE0EA;
+  --on-cyan:#04121A;
+  --blue-500:#2E6BFF;
+
+  /* ---- 深色物体内部：只用于影像、截图、深色卡 ---- */
+  --ink-800:#0E1A2B;
+  --on-dark:#FFFFFF;
+  --on-dark-2:#C9D3E0;
+  --line-dark:rgba(255,255,255,.12);
+
+  /* ---- 预警与状态 ---- */
+  --alert-red:#E23B2E;
+  --alert-orange:#FF8A00;
+  --alert-yellow:#F5C518;
+  --alert-blue:#2E7BF6;
+  --success:#2FA36B;
+
+  /* ---- 阴影：只有三处允许 ---- */
+  --shadow-nav:0 8px 24px rgba(15,27,42,.08);
+  --shadow-menu:0 24px 60px rgba(15,27,42,.12);
+  --shadow-screen:0 24px 60px rgba(15,27,42,.14);
+
+  /* ---- 字体 ---- */
+  --font-sans:"HarmonyOS Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-latin:"Inter",var(--font-sans);
+  --font-mono:"Roboto Mono","DIN Alternate","SF Mono",Menlo,ui-monospace,monospace;
+
+  /* ---- 字阶 ---- */
+  --fs-display:64px;  --lh-display:1.16;
+  --fs-h1:56px;       --lh-h1:1.2;
+  --fs-h2:44px;       --lh-h2:1.26;
+  --fs-h3:32px;       --lh-h3:1.35;
+  --fs-h4:24px;       --lh-h4:1.4;
+  --fs-h5:20px;       --lh-h5:1.5;
+  --fs-body:18px;     --lh-body:1.75;
+  --fs-body-m:16px;   --lh-body-m:1.7;
+  --fs-small:14px;    --lh-small:1.6;
+  --fs-caption:12px;  --lh-caption:1.5;
+
+  /* ---- 布局 ---- */
+  --container:1280px;
+  --pad-page:48px;
+  --grid-gap:24px;
+  --sec:96px;
+  --header-h:88px;
+
+  /* ---- 形状 ---- */
+  --r-pill:999px;
+  --r-card:8px;
+  --r-btn:6px;
+  --r-tag:6px;
+
+  /* ---- 动效 ---- */
+  --dur-1:120ms;
+  --dur-2:240ms;
+  --dur-3:320ms;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+@media (max-width:1199px){
+  :root{
+    --pad-page:32px; --sec:80px; --header-h:76px;
+    --fs-display:56px; --fs-h1:48px; --fs-h2:40px; --fs-h3:28px;
+  }
+}
+
+@media (max-width:1023px){
+  :root{
+    --pad-page:24px; --sec:72px; --header-h:72px;
+    --fs-display:44px; --fs-h1:40px; --fs-h2:32px; --fs-body:17px;
+  }
+}
+
+@media (max-width:767px){
+  :root{
+    --pad-page:20px; --sec:48px; --header-h:64px;
+    --fs-display:38px; --fs-h1:34px; --fs-h2:28px;
+    --fs-h3:24px; --fs-h4:20px; --fs-h5:18px;
+    --fs-body:16px; --lh-body:1.7;
+    --fs-body-m:15px; --fs-small:13px;
+  }
+}

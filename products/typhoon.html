@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热带气旋监测预警｜把登陆窗口提前 72 小时说清楚</title>
+<meta name="description" content="路径集合预报叠加风、雨、浪、潮影响，在孪生体里先跑一遍转移方案，登陆前 6 小时完成人员转移推演。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="热带气旋监测预警｜把登陆窗口提前 72 小时说清楚">
+<meta property="og:description" content="路径集合预报叠加风、雨、浪、潮影响，在孪生体里先跑一遍转移方案，登陆前 6 小时完成人员转移推演。">
+<link rel="preload" as="image" href="../assets/img/typhoon.jpg">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "热带气旋监测预警",
+  "description": "路径集合预报叠加风、雨、浪、潮影响，在孪生体里先跑一遍转移方案，登陆前 6 小时完成人员转移推演。",
+  "brand": {
+    "@type": "Brand",
+    "name": "智感科技"
+  },
+  "category": "灾害监测预警"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "路径预报不准怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不押单条路径。用集合预报做概率圈，按 70% 概率圈布防，圈外保留机动力量；登陆前 24 小时切换到雷达外推。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能接中央气象台与省台数据吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。支持标准气象数据格式与 API，也支持你们自建区域模式的输出。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "海岛没电没网怎么部署？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "太阳能 + 蓄电池 + 卫星回传，台风前进入低功耗模式，每小时一包，按 72 小时无日照设计。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "转移推演依据什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "淹没范围、风毁风险、房屋结构、道路通行与安置点容量五类因子，输出批次、路线与人数。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "多久更新一次？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "路径与风场 1 小时，雷达外推 6 分钟，潮位 10 分钟；登陆前 6 小时进入 10 分钟级滚动。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="../index.html" aria-label="智感科技 GEO · TWIN 首页">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="29" height="29" rx="4" stroke="#16B8C8" stroke-opacity=".7"/>
+        <path d="M5 20c4-7 8-9 12-6.5S24 19 25 15" stroke="#0B7A85" stroke-width="1.2"/>
+        <path d="M5 24c4-6 8-8 12-5.5S24 23 25 19" stroke="#16B8C8" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M5 16c4-6 8-8 12-5.5S24 15 25 11" stroke="#16B8C8" stroke-opacity=".45" stroke-width="1"/>
+      </svg>
+      <b>智感科技</b><span>GEO · TWIN</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html#products" class="is-active" aria-current="page">产品</a>
+      <a href="../platform.html">平台</a>
+      <a href="../solutions.html">解决方案</a>
+      <a href="../cases.html">案例</a>
+      <a href="../resources.html">资源</a>
+      <a href="../about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">
+        <span>预约演示</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#04121A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="../index.html#products">产品</a>
+  <a href="../platform.html">平台</a>
+  <a href="../solutions.html">解决方案</a>
+  <a href="../cases.html">案例</a>
+  <a href="../resources.html">资源</a>
+  <a href="../about.html">关于</a>
+  <a class="btn btn-primary" href="../index.html#contact">
+    <span>预约演示</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- 01 页头 -->
+  <section class="p-hero" aria-label="热带气旋监测预警">
+    <div class="container p-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><i>/</i>
+          <a href="../index.html#products">产品</a><i>/</i>
+          <span aria-current="page">热带气旋监测预警</span>
+        </nav>
+        <h1>把登陆窗口，<br>提前 72 小时说清楚</h1>
+        <p class="sub">路径集合预报叠加风、雨、浪、潮影响，在孪生体里先跑一遍转移方案，登陆前 6 小时完成人员转移推演。</p>
+        <div class="p-metrics-row">
+        <div class="p-metric">
+          <span class="val"><b data-count="72">72</b><i>小时</i></span>
+          <span>路径预报窗口</span>
+        </div>
+        <div class="p-metric">
+          <span class="val"><b data-count="6">6</b><i>小时</i></span>
+          <span>转移推演窗口</span>
+        </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="../index.html#contact">
+            <span>预约演示</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="../resources.html">
+            <span>下载选型手册</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v7M4.5 7 8 10.5 11.5 7M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <figure class="p-hero-media">
+        <img src="../assets/img/typhoon.jpg" alt="气象卫星视角下的热带气旋，清晰台风眼与螺旋云带" width="1600" height="1100" fetchpriority="high">
+        <figcaption>卫星云图 · 台风眼与螺旋云带</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 痛点 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>问题</div>
+        <h2>三个不确定性，最难的不是预报</h2>
+        <p class="lead">路径会改、风雨潮不同步、转移缺依据——真正的难点在“怎么用”。</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain">
+          <span class="idx">01</span>
+          <h3>路径一改，预案全废</h3>
+          <p>集合预报每条路径都不同。按单条路径布防，改一次就要全部重来。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">02</span>
+          <h3>风雨潮不同步</h3>
+          <p>风力、面雨量、风暴潮各自成图，看不到叠加之后的真实影响。</p>
+        </div>
+        <div class="pain">
+          <span class="idx">03</span>
+          <h3>转移多少、往哪转，缺依据</h3>
+          <p>凭经验划范围，容易过撤造成浪费，也容易漏撤留下风险。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 系统组成 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>组成</div>
+        <h2>四层组成，从洋面到安置点</h2>
+        <p class="lead">把气象、海洋与基层转移数据放在同一个时空坐标里。</p>
+      </div>
+      <div class="sys-grid">
+        <div class="sys">
+          <span class="no">01</span>
+          <h3>感知层</h3>
+          <ul><li>气象卫星</li><li>相控阵雷达</li><li>波浪浮标</li><li>潮位站</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">02</span>
+          <h3>传输层</h3>
+          <ul><li>政务专网</li><li>4G 公网</li><li>北斗</li><li>卫星</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">03</span>
+          <h3>平台层</h3>
+          <ul><li>风场雨场孪生</li><li>风暴潮耦合</li><li>影响评估</li></ul>
+        </div>
+        <div class="sys">
+          <span class="no">04</span>
+          <h3>应用层</h3>
+          <ul><li>风险分区</li><li>转移推演</li><li>分级发布</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 工作流程 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>流程</div>
+        <h2>六步，把一条路径变成可执行的转移方案</h2>
+        <p class="lead">从集合预报到复盘校准，输出的是“谁、什么时候、去哪里”。</p>
+      </div>
+      <div class="flow" data-reveal>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 01</div>
+          <h3>集合预报</h3>
+          <p>接入多家集合预报，生成概率圈与路径分歧度。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 02</div>
+          <h3>影响评估</h3>
+          <p>叠加风场、面雨量、浪高与增水，算出影响范围。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 03</div>
+          <h3>风险分区</h3>
+          <p>按淹没、风毁与地质风险划分红橙黄蓝区域。</p>
+        </div>
+        <div class="flow-step is-key">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 04</div>
+          <h3>转移推演</h3>
+          <p>按批次、路线与安置点容量生成转移方案。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 05</div>
+          <h3>分级发布</h3>
+          <p>预警与转移指令同步到县、乡、村三级责任人。</p>
+        </div>
+        <div class="flow-step">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="n">STEP 06</div>
+          <h3>复盘校准</h3>
+          <p>回填实况风雨与转移执行，校准模型与阈值。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 核心能力 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>能力</div>
+        <h2>六项能力，从“知道要来”到“知道往哪撤”</h2>
+        <p class="lead">预报是输入，推演才是产品。</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <span class="c-no">01</span>
+          <h3>路径集合预报</h3>
+          <p>接入多家集合预报，给出概率圈而不是一条线。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">02</span>
+          <h3>风场反演</h3>
+          <p>卫星与雷达融合，输出 1km 网格风速。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">03</span>
+          <h3>面雨量</h3>
+          <p>流域面雨量与极值落区，提前锁定山洪与滑坡风险。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">04</span>
+          <h3>风暴潮耦合</h3>
+          <p>潮位、浪高、增水叠加，算沿海淹没范围。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">05</span>
+          <h3>转移推演</h3>
+          <p>按风险排序，给出转移批次、路线与安置点容量。</p>
+        </div>
+        <div class="cap-item">
+          <span class="c-no">06</span>
+          <h3>分级发布</h3>
+          <p>红橙黄蓝对应不同责任人与动作，全程留痕。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 参数 -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>参数</div>
+        <h2>关键设备与参数</h2>
+        <p class="lead">海岛、渔港与海岸线三种站点，均按抗台风标准加固。</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="spec">
+          <caption class="sr-only">热带气旋监测预警典型设备参数</caption>
+          <thead><tr><th scope="col">设备</th><th scope="col">量程</th><th scope="col">精度</th><th scope="col">防护</th><th scope="col">通信</th><th scope="col">供电</th></tr></thead>
+          <tbody><tr><td data-label="设备">超声风速仪</td><td class="num" data-label="量程">0–70 m/s</td><td class="num" data-label="精度">±0.5 m/s</td><td class="num" data-label="防护">IP67</td><td class="num" data-label="通信">4G / 北斗</td><td class="num" data-label="供电">市电 + 太阳能</td></tr><tr><td data-label="设备">气压计</td><td class="num" data-label="量程">800–1100 hPa</td><td class="num" data-label="精度">±0.3 hPa</td><td class="num" data-label="防护">IP67</td><td class="num" data-label="通信">RS485</td><td class="num" data-label="供电">总线供电</td></tr><tr><td data-label="设备">波浪浮标</td><td class="num" data-label="量程">0–20 m</td><td class="num" data-label="精度">±0.1 m</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">4G / 卫星</td><td class="num" data-label="供电">太阳能 + 电池</td></tr><tr><td data-label="设备">雷达潮位站</td><td class="num" data-label="量程">0–10 m</td><td class="num" data-label="精度">±1 cm</td><td class="num" data-label="防护">IP68</td><td class="num" data-label="通信">4G / 北斗</td><td class="num" data-label="供电">市电 + 蓄电池</td></tr></tbody>
+        </table>
+      </div>
+      <p class="spec-note">参数为示例配置；12 级以上风区需加装防风桁架与备份电源。</p>
+    </div>
+  </section>
+
+  <!-- 07 部署 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>部署</div>
+        <h2>部署条件</h2>
+        <p class="lead">沿海站点最难的是供电与通信，方案里已经按断网断电设计。</p>
+      </div>
+      <div class="deploy-grid">
+        <div class="deploy">
+          <div class="k">点位</div>
+          <div class="v">海岸线、海岛、港口与渔港，兼顾路径历史高频区</div>
+        </div>
+        <div class="deploy">
+          <div class="k">供电</div>
+          <div class="v">市电 + 太阳能 + 蓄电池，按 72 小时无日照设计</div>
+        </div>
+        <div class="deploy">
+          <div class="k">网络</div>
+          <div class="v">4G / 北斗 / 卫星三通道备份，台风前切低功耗</div>
+        </div>
+        <div class="deploy">
+          <div class="k">周期</div>
+          <div class="v">单站 5–7 天，含抗风加固与联调（示例）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 案例 -->
+  <section class="p-sec case-band">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>案例</div>
+        <h2>6 小时，3 万人</h2>
+        <p class="lead">某省在台风登陆前 72 小时启动推演，登陆前 6 小时完成 3 万人转移，12 个县区按同一套风险分区执行。</p>
+      </div>
+      <div class="case-figures">
+        <div class="case-figure">
+          <b>6<i>小时</i></b>
+          <span>完成转移</span>
+        </div>
+        <div class="case-figure">
+          <b>3<i>万人</i></b>
+          <span>转移安置</span>
+        </div>
+        <div class="case-figure">
+          <b>12<i>个</i></b>
+          <span>县区联动</span>
+        </div>
+      </div>
+      <blockquote class="case-quote">
+        “转移不再是全县一个时间点。按批次走，基层的压力和阻力都小了。”
+        <cite>某县应急管理局干部 · 示例</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 09 相关产品 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>相关</div>
+        <h2>同一套底座上的其他能力</h2>
+        <p class="lead">台风带来的暴雨，往往同时触发滑坡与内涝。</p>
+      </div>
+      <div class="related-grid">
+        <a class="related" href="landslide.html">
+          <div class="ph"><img src="../assets/img/slope-station.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">滑坡</div>
+            <h3>滑坡监测预警</h3>
+            <span>位移、裂缝、雨量与含水率合一，按红橙黄蓝分级直达责任人。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="waterlogging.html">
+          <div class="ph"><img src="../assets/img/waterlogging.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">内涝</div>
+            <h3>城市内涝监测预警</h3>
+            <span>积水、雨量、管网液位与泵站联动，提前 30 分钟封路。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+        <a class="related" href="../index.html#platform">
+          <div class="ph"><img src="../assets/img/hero-terrain.jpg" alt="" loading="lazy" width="800" height="450"></div>
+          <div class="bd">
+            <div class="tag">平台</div>
+            <h3>数字孪生底座</h3>
+            <span>感知接入、建模、推演与派单，在同一套坐标里完成。</span>
+            <div class="arrow">了解更多 →</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 FAQ -->
+  <section class="p-sec" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>路径预报不准怎么办？</summary>
+          <div class="a">不押单条路径。用集合预报做概率圈，按 70% 概率圈布防，圈外保留机动力量；登陆前 24 小时切换到雷达外推。</div>
+        </details>
+        <details>
+          <summary>能接中央气象台与省台数据吗？</summary>
+          <div class="a">可以。支持标准气象数据格式与 API，也支持你们自建区域模式的输出。</div>
+        </details>
+        <details>
+          <summary>海岛没电没网怎么部署？</summary>
+          <div class="a">太阳能 + 蓄电池 + 卫星回传，台风前进入低功耗模式，每小时一包，按 72 小时无日照设计。</div>
+        </details>
+        <details>
+          <summary>转移推演依据什么？</summary>
+          <div class="a">淹没范围、风毁风险、房屋结构、道路通行与安置点容量五类因子，输出批次、路线与人数。</div>
+        </details>
+        <details>
+          <summary>多久更新一次？</summary>
+          <div class="a">路径与风场 1 小时，雷达外推 6 分钟，潮位 10 分钟；登陆前 6 小时进入 10 分钟级滚动。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 CTA -->
+  <section class="p-cta">
+    <div class="container p-cta-inner">
+      <div>
+        <h2>拿一场历史台风，<br>复盘一次你们的转移方案。</h2>
+        <p>用真实路径与实况风雨，看看当时的决策还能提前多少。</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../index.html#contact">
+          <span>预约演示</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="landslide.html">
+          <span>下一个：滑坡监测预警</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <b>智感科技</b>
+        <p>数字孪生与具身智能驱动的灾害监测预警服务商。让每一处风险可计算、可预警、可处置。</p>
+        <p class="f-contact">400-000-0000 ／ contact@example.com</p>
+      </div>
+      <div class="f-col">
+        <h3>产品</h3>
+        <a href="landslide.html">滑坡监测预警</a>
+        <a href="waterlogging.html">内涝监测预警</a>
+        <a href="typhoon.html">热带气旋监测预警</a>
+        <a href="../robotics.html">具身智能巡检</a>
+      </div>
+      <div class="f-col">
+        <h3>平台与方案</h3>
+        <a href="../platform.html">数字孪生底座</a>
+        <a href="../solutions.html#emergency">应急管理</a>
+        <a href="../solutions.html#water">水利水务</a>
+        <a href="../solutions.html#meteorology">气象</a>
+      </div>
+      <div class="f-col">
+        <h3>公司</h3>
+        <a href="../about.html">关于我们</a>
+        <a href="../cases.html">案例中心</a>
+        <a href="../resources.html">资源中心</a>
+        <a href="../contact.html">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><span>© 2026 智感科技</span><span>京ICP备00000000号</span><span>京公网安备 00000000000000号</span></div>
+      <div><span><a href="../about.html">隐私政策</a></span><span><a href="../about.html">无障碍声明</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

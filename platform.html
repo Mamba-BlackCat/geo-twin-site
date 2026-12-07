@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字孪生底座｜接入、建模、推演、派单在同一套坐标里</title>
+<meta name="description" content="GEO TWIN CORE 数字孪生底座：多源数据接入、三维孪生建模、灾害模型服务与预警工单编排，支持公有云、私有化与混合部署。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="数字孪生底座｜一个底座，装下所有监测数据">
+<meta property="og:description" content="接入、建模、推演、派单在同一套坐标里完成；滑坡、内涝、台风共用一套数据与模型。">
+<link rel="preload" as="image" href="assets/img/hero-terrain.jpg">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/product.css">
+<link rel="stylesheet" href="assets/css/subpage.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GEO TWIN CORE 数字孪生底座",
+  "applicationCategory": "BusinessApplication",
+  "description": "面向灾害监测预警的数字孪生底座，提供多源数据接入、三维孪生建模、模型服务与预警工单编排。",
+  "operatingSystem": "Web",
+  "brand": { "@type": "Brand", "name": "智感科技" }
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="智感科技 GEO · TWIN 首页">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="29" height="29" rx="4" stroke="#16B8C8" stroke-opacity=".7"/>
+        <path d="M5 20c4-7 8-9 12-6.5S24 19 25 15" stroke="#0B7A85" stroke-width="1.2"/>
+        <path d="M5 24c4-6 8-8 12-5.5S24 23 25 19" stroke="#16B8C8" stroke-opacity=".8" stroke-width="1"/>
+        <path d="M5 16c4-6 8-8 12-5.5S24 15 25 11" stroke="#16B8C8" stroke-opacity=".45" stroke-width="1"/>
+      </svg>
+      <b>智感科技</b><span>GEO · TWIN</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html#products">产品</a>
+      <a href="platform.html" class="is-active" aria-current="page">平台</a>
+      <a href="solutions.html">解决方案</a>
+      <a href="cases.html">案例</a>
+      <a href="resources.html">资源</a>
+      <a href="about.html">关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="index.html#contact">
+        <span>预约演示</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#04121A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="index.html#products">产品</a>
+  <a href="platform.html">平台</a>
+  <a href="solutions.html">解决方案</a>
+  <a href="cases.html">案例</a>
+  <a href="resources.html">资源</a>
+  <a href="about.html">关于</a>
+  <a class="btn btn-primary" href="index.html#contact">
+    <span>预约演示</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<main id="main">
+
+  <!-- 01 页头 -->
+  <section class="s-hero" aria-label="数字孪生底座">
+    <div class="container s-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a><i>/</i><span aria-current="page">数字孪生底座</span>
+        </nav>
+        <div class="eyebrow"><i aria-hidden="true"></i>GEO TWIN CORE</div>
+        <h1 style="margin-top:18px">一个孪生底座，<br>装下所有监测数据</h1>
+        <p class="sub">接入、建模、推演、派单在同一套坐标里完成。滑坡、内涝、台风共用一套数据与模型，不再各建一套。</p>
+        <div class="p-metrics-row">
+          <div class="p-metric">
+            <span class="val"><b data-count="2481">2481</b><i>路</i></span>
+            <span>在线数据接入</span>
+          </div>
+          <div class="p-metric">
+            <span class="val"><b data-count="37">37</b><i>次</i></span>
+            <span>日均孪生推演</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="index.html#contact">
+            <span>预约演示</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="#deploy">
+            <span>看部署方式</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="screen" role="img" aria-label="孪生控制台示意：2481 路数据接入、今日 37 次推演、6 条预警，滑坡红色预警 18:40">
+        <div class="scr-top"><span><b>TWIN CORE</b> / 全域态势 · 2026-12-08 18:40</span><div class="scr-dots"><i></i><i></i><i></i></div></div>
+        <div class="scr-map"></div>
+        <span class="scr-pt" style="left:22%;top:42%"></span>
+        <span class="scr-pt" style="left:38%;top:60%"></span>
+        <span class="scr-pt amber" style="left:52%;top:34%"></span>
+        <span class="scr-pt is-red" style="left:66%;top:52%"></span>
+        <span class="scr-pt" style="left:78%;top:38%"></span>
+
+        <div class="scr-panel scr-left">
+          <div class="scr-title">接入 / INGEST</div>
+          <div class="scr-kv"><span>传感器</span><b>1,842</b></div>
+          <div class="scr-kv"><span>视频</span><b>486</b></div>
+          <div class="scr-kv"><span>遥感 / 气象</span><b>153</b></div>
+        </div>
+
+        <div class="scr-panel scr-right">
+          <div class="scr-title">今日 / TODAY</div>
+          <div class="scr-kv"><span>推演</span><b class="cy">37</b></div>
+          <div class="scr-kv"><span>预警</span><b class="rd">6</b></div>
+          <div class="scr-kv"><span>在线率</span><b>99.2%</b></div>
+        </div>
+
+        <div class="scr-chips">
+          <span class="scr-chip red"><i></i>滑坡 · 红色 18:40</span>
+          <span class="scr-chip amber"><i></i>内涝 · 橙色 18:22</span>
+          <span class="scr-chip"><i></i>台风 · 蓝色 17:50</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 四层架构 -->
+  <section class="p-sec" style="background:var(--surface-2)" id="arch" aria-labelledby="arch-title">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>架构</div>
+        <h2 id="arch-title">四层，一层不少</h2>
+        <p class="lead">每一层都可以单独替换，也可以整套私有化。接口按层切，不按项目切。</p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-row">
+          <div class="arch-name"><span class="no">01</span><div><h3>数据接入</h3><em>DATA INGEST</em></div></div>
+          <div class="arch-chips"><span>传感器</span><span>视频流</span><span>卫星遥感</span><span>气象数据</span><span>业务系统</span><span>第三方 API</span></div>
+        </div>
+        <div class="arch-row is-active">
+          <div class="arch-name"><span class="no">02</span><div><h3>孪生建模</h3><em>TWIN MODELING</em></div></div>
+          <div class="arch-chips"><span>地形 / 影像</span><span>管网 / 河道</span><span>建筑 / 设施</span><span>设备 / 点位</span><span>统一坐标系</span><span>LOD 三级</span></div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-name"><span class="no">03</span><div><h3>模型服务</h3><em>MODEL SERVICE</em></div></div>
+          <div class="arch-chips"><span>边坡失稳</span><span>水文汇水</span><span>风场 / 雨场</span><span>风暴潮</span><span>参数在线校准</span></div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-name"><span class="no">04</span><div><h3>应用编排</h3><em>APP ORCHESTRATION</em></div></div>
+          <div class="arch-chips"><span>预警规则</span><span>工单派发</span><span>多通道通知</span><span>处置回执</span><span>态势大屏</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03–06 四段能力 -->
+  <section class="p-sec">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>能力</div>
+        <h2>从一根线缆，到一条工单</h2>
+        <p class="lead">四段能力首尾相接；任何一段出问题，都能单独替换或旁路。</p>
+      </div>
+
+      <div class="feat" style="margin-top:56px">
+        <div class="feat-text">
+          <div class="k">01 / INGEST</div>
+          <h3>先把数据接干净</h3>
+          <p>传感器、视频、遥感、气象与业务系统，统一进一条管道。断点续传、时钟对齐、质量标记在接入层做完，模型层不再处理脏数据。</p>
+          <ul>
+            <li>支持 MQTT / HTTP / GB28181 / SFTP 与厂商私有协议</li>
+            <li>每条数据带时间戳、坐标、质量位三元标签</li>
+            <li>断网本地缓存 7 天，恢复后按序补传</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vsrc">
+            <div class="vsrc-list">
+              <div class="vsrc-item"><span>GNSS / 裂缝计</span><em>MQTT</em></div>
+              <div class="vsrc-item"><span>雷达水位 / 雨量</span><em>HTTP</em></div>
+              <div class="vsrc-item"><span>视频 / 球机</span><em>GB28181</em></div>
+              <div class="vsrc-item"><span>卫星 / 气象</span><em>API</em></div>
+            </div>
+            <div class="vsrc-line"></div>
+            <div class="vsrc-core"><b>TWIN</b><span>INGEST</span></div>
+          </div>
+          <div class="viz-cap">统一接入 · 时钟对齐 · 质量标记</div>
+        </div>
+      </div>
+
+      <div class="feat is-rev">
+        <div class="feat-text">
+          <div class="k">02 / MODELING</div>
+          <h3>让每一类对象都有坐标</h3>
+          <p>地形、管网、建筑与设备在同一坐标系里叠起来。不是做一张好看的三维图，而是让每个传感器都能落到具体的构件上。</p>
+          <ul>
+            <li>统一 CGCS2000，点位误差控制在 5cm 内</li>
+            <li>LOD 三级：区域看地形、街区看建筑、点位看设备</li>
+            <li>建筑与管段单体化，可单独查询、单独赋模型</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vlayer"><span>设备 / 点位</span><em>LOD 3</em></div>
+          <div class="vlayer"><span>建筑 / 设施</span><em>LOD 2</em></div>
+          <div class="vlayer"><span>管网 / 河道</span><em>LOD 1</em></div>
+          <div class="vlayer"><span>地形 / 影像</span><em>BASE</em></div>
+          <div class="viz-cap">同一坐标 · 四层叠合 · 单体可查</div>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat-text">
+          <div class="k">03 / MODELS</div>
+          <h3>模型不是黑箱</h3>
+          <p>每个模型都给得出输入、参数与置信区间。预警发布前，能看到是哪几个因子把概率推过了阈值。</p>
+          <ul>
+            <li>边坡、水文、风场、风暴潮四类模型可独立升级</li>
+            <li>每次事件后自动回填实况，校准参数</li>
+            <li>输出概率与影响范围，不只是一个等级</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vmodel">
+            <div class="vmodel-top"><span>边坡失稳</span><em>置信 0.86</em></div>
+            <div class="vbar"><i style="width:86%"></i></div>
+          </div>
+          <div class="vmodel">
+            <div class="vmodel-top"><span>水文汇水</span><em>置信 0.81</em></div>
+            <div class="vbar"><i style="width:81%"></i></div>
+          </div>
+          <div class="vmodel">
+            <div class="vmodel-top"><span>风场反演</span><em>置信 0.78</em></div>
+            <div class="vbar"><i style="width:78%"></i></div>
+          </div>
+          <div class="vmodel">
+            <div class="vmodel-top"><span>风暴潮耦合</span><em>置信 0.74</em></div>
+            <div class="vbar"><i style="width:74%"></i></div>
+          </div>
+          <div class="viz-cap">可解释 · 可回填 · 可单独升级</div>
+        </div>
+      </div>
+
+      <div class="feat is-rev">
+        <div class="feat-text">
+          <div class="k">04 / ORCHESTRATION</div>
+          <h3>预警要落到人</h3>
+          <p>规则在画布上配，动作按责任人走。短信、电话、政务微信、APP 四通道并行，未确认自动升级。</p>
+          <ul>
+            <li>预警等级、影响范围、处置建议同一条消息发出</li>
+            <li>按值班表与行政区划匹配责任人，不群发</li>
+            <li>发布、到场、处置、复核四态留痕，可审计</li>
+          </ul>
+        </div>
+        <div class="viz">
+          <div class="vchain">
+            <div class="vstep"><span class="n">01</span><div><h4>规则命中</h4><p>位移速率 + 雨强同时越限</p></div></div>
+            <div class="vstep"><span class="n">02</span><div><h4>生成预警</h4><p>等级、范围、建议一并生成</p></div></div>
+            <div class="vstep is-key"><span class="n">03</span><div><h4>多通道发布</h4><p>短信 / 外呼 / 政务微信 / APP</p></div></div>
+            <div class="vstep"><span class="n">04</span><div><h4>到场回执</h4><p>未确认 15 分钟升级上一级</p></div></div>
+            <div class="vstep"><span class="n">05</span><div><h4>复核归档</h4><p>实况回填，进入下次校准</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 开放能力 -->
+  <section class="p-sec" style="background:var(--surface-2)" id="open" aria-labelledby="open-title">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>开放</div>
+        <h2 id="open-title">给集成商留好接口</h2>
+        <p class="lead">平台不锁业务。数据能出、模型能调、工单能回写，集成商可以在上面做自己的行业应用。</p>
+      </div>
+
+      <div class="open-grid">
+        <div class="open-card">
+          <div class="tag">API</div>
+          <h3>REST + 消息订阅</h3>
+          <p>点位、监测值、预警、工单四类资源全量开放，支持分页与增量拉取。</p>
+          <ul><li>OAuth2 客户端凭证</li><li>Webhook 事件推送</li><li>MQTT 实时订阅</li></ul>
+        </div>
+        <div class="open-card">
+          <div class="tag">SDK</div>
+          <h3>三种语言起步</h3>
+          <p>Java / Python / JavaScript SDK，封装鉴权、重试与签名，不绑定框架。</p>
+          <ul><li>同步与异步两套调用</li><li>本地 Mock 服务</li><li>示例工程可运行</li></ul>
+        </div>
+        <div class="open-card">
+          <div class="tag">SPEC</div>
+          <h3>数据规范公开</h3>
+          <p>点位编码、监测值单位、预警等级映射，按行业标准给出对照表。</p>
+          <ul><li>SL / GB 标准字段映射</li><li>坐标系与高程基准说明</li><li>存量数据迁移模板</li></ul>
+        </div>
+      </div>
+
+      <div class="code" aria-label="接口示例">
+<pre><span class="c">// 拉取某点位最近 24 小时的位移序列</span>
+<span class="k">GET</span> /api/v1/points/{pointId}/series?metric=displacement&amp;window=24h
+<span class="k">Authorization</span>: Bearer &lt;token&gt;
+
+<span class="c">// 响应（节选）</span>
+{
+  <span class="s">"pointId"</span>: <span class="s">"GNSS-01"</span>,
+  <span class="s">"metric"</span>: <span class="s">"displacement"</span>,
+  <span class="s">"unit"</span>: <span class="s">"mm"</span>,
+  <span class="s">"series"</span>: [[<span class="s">"2026-12-07T18:00+08:00"</span>, 12.4], ...]
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 部署 -->
+  <section class="p-sec" id="deploy" aria-labelledby="deploy-title">
+    <div class="container">
+      <div class="p-head">
+        <div class="eyebrow"><i aria-hidden="true"></i>部署</div>
+        <h2 id="deploy-title">三种部署，同一套代码</h2>
+        <p class="lead">从区县单机到省级集群，功能一致，差别只在算力与运维边界。</p>
+      </div>
+
+      <div class="deploy-cards">
+        <div class="deploy-card">
+          <h3>公有云</h3>
+          <div class="hint">SAAS / 2 周上线</div>
+          <dl>
+            <dt>适用</dt><dd>区县、园区、试点项目，预算与运维人力有限</dd>
+            <dt>交付</dt><dd>租户隔离，按点位与模型订阅</dd>
+            <dt>合规</dt><dd>等保三级云平台，数据不出境</dd>
+          </dl>
+        </div>
+        <div class="deploy-card is-key">
+          <h3>私有化</h3>
+          <div class="hint">ON-PREMISE / 6–8 周</div>
+          <dl>
+            <dt>适用</dt><dd>省级平台、涉密行业、数据不出内网</dd>
+            <dt>交付</dt><dd>容器化交付，支持信创芯片与操作系统</dd>
+            <dt>合规</dt><dd>等保三级 / 密评，可离线升级</dd>
+          </dl>
+        </div>
+        <div class="deploy-card">
+          <h3>混合</h3>
+          <div class="hint">HYBRID / 4–6 周</div>
+          <dl>
+            <dt>适用</dt><dd>多地市已建平台，需要统一底座与横向拉通</dd>
+            <dt>交付</dt><dd>中心节点私有化，边缘节点云托管</dd>
+            <dt>合规</dt><dd>按域分级，敏感数据留在本地</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><span class="val"><b data-count="2481">2481</b></span><span>在线数据接入（路）· 示例</span></div>
+        <div class="stat"><span class="val"><b data-count="99.2" data-decimals="1">99.2</b><i>%</i></span><span>年度在线率 · 示例</span></div>
+        <div class="stat"><span class="val"><b data-count="1.2" data-decimals="1">1.2</b><i>s</i></span><span>预警生成平均耗时 · 示例</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 CTA -->
+  <section class="p-cta">
+    <div class="container p-cta-inner">
+      <div>
+        <h2>把你们已有的系统，<br>接进同一张图。</h2>
+        <p>带上一个点位表或一份接口文档，我们现场跑通一条数据链路。</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="index.html#contact">
+          <span>预约演示</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="#04121A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="#open">
+          <span>查看开放能力</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <b>智感科技</b>
+        <p>数字孪生与具身智能驱动的灾害监测预警服务商。让每一处风险可计算、可预警、可处置。</p>
+        <p class="f-contact">400-000-0000 ／ contact@example.com</p>
+      </div>
+      <div class="f-col">
+        <h3>产品</h3>
+        <a href="products/landslide.html">滑坡监测预警</a>
+        <a href="products/waterlogging.html">内涝监测预警</a>
+        <a href="products/typhoon.html">热带气旋监测预警</a>
+        <a href="robotics.html">具身智能巡检</a>
+      </div>
+      <div class="f-col">
+        <h3>平台与方案</h3>
+        <a href="platform.html">数字孪生底座</a>
+        <a href="solutions.html#emergency">应急管理</a>
+        <a href="solutions.html#water">水利水务</a>
+        <a href="solutions.html#meteorology">气象</a>
+      </div>
+      <div class="f-col">
+        <h3>公司</h3>
+        <a href="about.html">关于我们</a>
+        <a href="cases.html">案例中心</a>
+        <a href="resources.html">资源中心</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><span>© 2026 智感科技</span><span>京ICP备00000000号</span><span>京公网安备 00000000000000号</span></div>
+      <div><span><a href="about.html">隐私政策</a></span><span><a href="about.html">无障碍声明</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

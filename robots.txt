@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /qa/
+
+# 域名确定后追加：Sitemap: https://<domain>/sitemap.xml
